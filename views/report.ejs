@@ -1,0 +1,8 @@
+<h2>Report a URL</h2>
+<form method="POST" action="/report">
+  <label>URL to fetch: <input name="url" value="http://localhost:3000/"/></label><br/>
+  <button>Submit report</button>
+  <% if (error) { %><p style="color:red"><%= error %></p><% } %>
+</form>
+<p>Note: the server will perform a fetch of the URL and store the returned HTML. The preview embeds it.</p>
+

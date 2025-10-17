@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title><%= title || 'Noted-Variant' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Noted-Variant CTF</h1>
+    <% if (user) { %>
+      <div>Logged in as <strong><%= user %></strong> | <a href="/logout">Logout</a></div>
+    <% } else { %>
+      <div><a href="/login">Login</a> | <a href="/register">Register</a></div>
+    <% } %>
+    <hr/>
+  </header>
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>

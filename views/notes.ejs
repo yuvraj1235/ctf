@@ -1,0 +1,8 @@
+
+<h2>Your Notes</h2>
+<p><a href="/notes/new">Create new note</a> | <a href="/report">Report a URL</a></p>
+<ul>
+  <% for (let n of notes) { %>
+    <li><a href="/note/<%= user %>/<%= n.id %>"><%= n.title %></a> <% if (n.private) { %>(private)<% } %></li>
+  <% } %>
+</ul>

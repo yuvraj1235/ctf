@@ -1,0 +1,16 @@
+{
+  "name": "mirror_frames",
+  "version": "1.0.0",
+  "description": "Trigger a cross-origin message from an attacker origin so the privileged iframe returns the flag to you.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

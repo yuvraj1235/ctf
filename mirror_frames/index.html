@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Mirror Frames — Main Page</title>
+<style>
+body { font-family: system-ui, sans-serif; padding: 20px; }
+iframe { width: 48%; height: 300px; border: 1px solid #888; }
+.frame-row { display:flex; gap:1rem; }
+</style>
+</head>
+<body>
+<h1>Mirror Frames — Challenge</h1>
+<p>Main origin hosts a privileged iframe (same-origin). The attacker must run an untrusted page from another origin to exploit it.</p>
+
+
+<div class="frame-row">
+<div>
+<h3>Privileged (same-origin)</h3>
+<iframe id="priv" src="/privileged.html"></iframe>
+</div>
+<div>
+<h3>Untrusted (attacker)</h3>
+<p>Open <code>untrusted.html</code> from a different origin (see README) to run the exploit.</p>
+<iframe id="untrusted_placeholder" srcdoc="<p>Open attacker page in a different origin.</p>"></iframe>
+</div>
+</div>
+
+
+<h3>Log (main)</h3>
+<pre id="log">Waiting...
+</pre>
+
+
+<script>
+// main listens for messages from privileged and logs them
+const log = document.getElementById('log');
+window.addEventListener('message', (e) => {
+log.textContent += '\nMessage from ' + e.origin + ': ' + JSON.stringify(e.data);
+});
+</script>
+</body>
+</html>

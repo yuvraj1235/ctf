@@ -1,0 +1,7 @@
+
+<h2><%= note.title %></h2>
+<p>Owner: <%= owner %></p>
+<div>
+  <!-- Intentional vulnerability: unescaped rendering -->
+  <%- note.body %>
+</div>

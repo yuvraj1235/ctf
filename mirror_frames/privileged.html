@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Privileged Frame</title>
+</head>
+<body>
+<h2>Privileged Frame (same-origin)</h2>
+<p>This frame holds a secret that it will only share with origins it "trusts" according to its origin check.</p>
+
+
+<div id="secret">Secret not fetched yet.</div>
+
+
+<script src="/messenger.js"></script>
+<script>
+// install message handler that replies to message.source
+// WARNING: insecure origin check (vulnerable) — uses substring match
+window.addEventListener('message', async (e) => {
+// insecure check: uses includes() instead of exact equality
+if (e.origin && e.origin.includes('trusted')) {
+// fetch secret from server (same-origin)
+const resp = await fetch('/flag');
+const flag = await resp.text();
+document.getElementById('secret').textContent = 'Fetched: ' + flag;
+
+
+// reply directly to sender origin (this leaks secret)
+e.source.postMessage({flag}, e.origin);
+} else {
+// ignore others
+// (this is where a secure check would use === and a whitelist)
+}
+});
+</script>
+</body>
+</html>

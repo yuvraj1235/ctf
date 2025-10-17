@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WebSocket Relay — Game</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws:;">
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    #game { width: 640px; height: 360px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Multiplayer Board (demo)</h1>
+  <p>This page loads a vulnerable SVG as the game board (simulated vulnerability).</p>
+
+  <div id="game" aria-label="game-slot">Loading game...</div>
+
+  <script>
+    // Vulnerable loader: fetches SVG text and injects it directly into the DOM
+    // (In a real app you'd sanitize; here we deliberately don't to simulate a bug.)
+    (async function loadSVG(){
+      try {
+        const res = await fetch('game.svg');
+        const svgText = await res.text();
+
+        // Vulnerability: injecting raw SVG text into innerHTML (no sanitization)
+        // This allows any script inside the SVG to run in the same origin.
+        const game = document.getElementById('game');
+        game.innerHTML = svgText;
+      } catch (e) {
+        document.getElementById('game').textContent = 'Failed to load game.svg: ' + e;
+      }
+    })();
+  </script>
+</body>
+</html>

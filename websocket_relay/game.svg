@@ -1,0 +1,56 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="100%" height="100%" fill="#0b6" rx="10" />
+  <text x="20" y="40" font-family="sans-serif" font-size="20" fill="#002">Vulnerable Game Board</text>
+
+  <!-- This script runs because the loader injects raw SVG into the page (simulated vuln).
+       It will try to open a same-origin WebSocket to /ws?room=<roomId>.
+       Notice it reads location.hash as the 'room' source — the attacker can control it. -->
+  <script type="application/ecmascript"><![CDATA[
+    (function(){
+      try {
+        // If fragment exists (e.g. index.html#attacker1), use it as the room id.
+        const room = (window.location.hash && window.location.hash.slice(1)) || 'public';
+        const wsUrl = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws?room=' + encodeURIComponent(room);
+        console.log('game.svg: connecting websocket ->', wsUrl);
+
+        const ws = new WebSocket(wsUrl);
+
+        ws.addEventListener('open', function(){
+          console.log('[game.svg] connected to server as room=' + room);
+
+          // Ask the server to send the private note (simulated)
+          // In a real game the server might send secrets/messages into the room.
+          // We send a trigger that in this challenge causes server to send the flag.
+          ws.send(JSON.stringify({ cmd: 'request_flag' }));
+        });
+
+        ws.addEventListener('message', function(ev){
+          try {
+            const data = JSON.parse(ev.data);
+            // Render received note / messages in the SVG
+            const existing = document.getElementById('note');
+            const t = existing || document.createElementNS('http://www.w3.org/2000/svg','text');
+            t.setAttribute('id','note');
+            t.setAttribute('x', 20);
+            t.setAttribute('y', 320);
+            t.setAttribute('font-family','monospace');
+            t.setAttribute('font-size','14');
+            t.setAttribute('fill','#002');
+            t.textContent = 'Server says: ' + (data.note || JSON.stringify(data));
+            if (!existing) document.documentElement.appendChild(t);
+            console.log('[game.svg] got', data);
+          } catch(e) { console.error(e); }
+        });
+
+        ws.addEventListener('close', function(){ console.log('[game.svg] ws closed'); });
+        ws.addEventListener('error', function(e){ console.error('[game.svg] ws error', e); });
+
+      } catch(e) {
+        console.error('game.svg script error', e);
+      }
+    })();
+  ]]></script>
+</svg>
